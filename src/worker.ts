@@ -69,6 +69,23 @@ function json(data: unknown, status = 200): Response {
 }
 
 export default {
+  async scheduled(_event: ScheduledEvent, env: Env): Promise<void> {
+    const db = drizzle(env.DB, { schema });
+    const action = (Actions as Record<string, { handler: (ctx: unknown, args: unknown) => Promise<unknown> }>).syncCourierPayments;
+    if (action) await action.handler({ db: () => db, invalidateQueries: () => {} }, { limit: 300 });
+    // Daily safety snapshot at 02:00 UTC. Keep the latest seven snapshots.
+    if (new Date().getUTCHours() === 2) {
+      const backup = (Actions as Record<string, { handler: (ctx: unknown, args: unknown) => Promise<unknown> }>).exportBackup;
+      if (backup) {
+        const result = await backup({ db: () => db, invalidateQueries: () => {} }, {}) as { json?: string };
+        if (result.json) {
+          await db.insert(schema.backupSnapshots).values({ label: "Automatic daily backup", json: result.json, sizeKb: Math.ceil(result.json.length / 1024) });
+          const snapshots = await db.select({ id: schema.backupSnapshots.id }).from(schema.backupSnapshots).orderBy(schema.backupSnapshots.id);
+          if (snapshots.length > 7) for (const row of snapshots.slice(0, snapshots.length - 7)) await db.delete(schema.backupSnapshots).where(eq(schema.backupSnapshots.id, row.id));
+        }
+      }
+    }
+  },
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
