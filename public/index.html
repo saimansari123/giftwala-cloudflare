@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Empty inline icon: stops the browser fetching /favicon.ico, which
+         lives outside the space's routes and fails auth. -->
+    <link rel="icon" type="image/png" href="./assets/giftwala-logo-dark-GKEIRR2R.png" />
+    <link rel="apple-touch-icon" href="./assets/giftwala-logo-dark-GKEIRR2R.png" />
+    <title>GiftWALA Local Business Software</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <style>
+      html, body { width:100%; min-width:100%; min-height:100%; margin:0; }
+      body { min-height:100dvh; overflow-x:hidden; }
+      [data-generated-space-root] { width:100%; min-height:100dvh; }
+      [data-generated-space-root] > div { width:100%; min-height:100dvh; }
+      @media (min-width:1280px) {
+        [data-generated-space-root] > div { max-width:1480px; margin-inline:auto; }
+        .max-w-7xl { max-width:100%; }
+        aside { padding-top:1.25rem; padding-bottom:1.25rem; }
+      }
+      /* Clean visual hierarchy: keep the navigation focused on modules. */
+      aside > p:last-child { display:none; }
+      aside nav button { min-height:2.5rem; }
+      main { scroll-behavior:smooth; }
+      button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+      @media (max-width:639px) {
+        main { padding-left:.75rem !important; padding-right:.75rem !important; }
+        [data-generated-space-root] > div { min-height:100dvh; }
+      }
+    </style>
+    <style>
+      #gw-login { position:fixed; inset:0; z-index:9999; display:flex; align-items:center; justify-content:center; padding:20px; background:radial-gradient(circle at 18% 12%,#fff8df 0,#f7f4ee 34%,#eee9df 100%); font-family:system-ui,sans-serif; }
+      #gw-login form { width:min(420px,100%); padding:36px; border:1px solid #e2d8c6; border-radius:24px; background:rgba(255,255,255,.96); box-shadow:0 24px 70px #5b4a271c,0 3px 10px #0000000b; }
+      #gw-login .brand { display:block; width:190px; height:auto; margin:0 auto 22px; }
+      #gw-login h1 { margin:0 0 6px; text-align:center; font-size:26px; letter-spacing:-.02em; color:#17221c; } #gw-login p { color:#6b665e; margin:0 0 24px; text-align:center; font-size:14px; }
+      #gw-login label { display:block; margin:0 0 6px; color:#5f594f; font-size:12px; font-weight:700; }
+      #gw-login input { box-sizing:border-box; width:100%; padding:12px 13px; border:1px solid #cfc7b8; border-radius:10px; font-size:16px; background:#fff !important; color:#17221c !important; -webkit-text-fill-color:#17221c !important; caret-color:#17221c; }
+      #gw-login input::placeholder { color:#928a7c !important; -webkit-text-fill-color:#928a7c !important; }
+      #gw-login input:-webkit-autofill, #gw-login input:-webkit-autofill:hover, #gw-login input:-webkit-autofill:focus { -webkit-text-fill-color:#17221c !important; -webkit-box-shadow:0 0 0 1000px #fff inset !important; box-shadow:0 0 0 1000px #fff inset !important; }
+      #gw-login .field { margin-top:14px; } #gw-login .password { position:relative; } #gw-login .password input { padding-right:48px; }
+      #gw-login .eye { position:absolute; right:5px; top:4px; width:38px; min-height:38px; border:0; background:transparent; color:#6b665e; cursor:pointer; font-size:18px; }
+      #gw-login .eye svg { width:20px; height:20px; display:block; margin:auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+      #gw-login button { width:100%; margin-top:14px; padding:12px; border:0; border-radius:10px; background:#17221c; color:white; font-weight:700; font-size:15px; }
+      #gw-login .err { min-height:20px; margin-top:10px; color:#b42318; font-size:13px; }
+      #gw-account-actions { position:fixed; right:16px; bottom:16px; z-index:80; display:flex; gap:8px; padding:6px; border:1px solid var(--border,#ddd6c8); border-radius:12px; background:var(--surface,#fff); box-shadow:0 6px 24px #0002; }
+      #gw-account-actions button { border:0; border-radius:8px; padding:8px 10px; cursor:pointer; font-size:12px; font-weight:700; color:var(--text,#16130e); background:var(--surface2,#f3efe6); }
+      #gw-account-actions button:last-child { color:#fff; background:#8f3124; }
+      #gw-payment-panel { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:#0008; }
+      #gw-payment-panel.open { display:flex; }
+      #gw-payment-panel .box { width:min(900px,100%); max-height:85vh; overflow:auto; padding:22px; border:1px solid var(--border,#ddd6c8); border-radius:18px; background:var(--surface,#fff); color:var(--text,#16130e); box-shadow:0 24px 70px #0005; }
+      #gw-payment-panel .head { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:14px; } #gw-payment-panel h2 { margin:0; font-size:20px; }
+      #gw-payment-panel .close { width:auto; margin:0; padding:7px 12px; background:var(--surface2,#f3efe6); color:var(--text,#16130e); }
+      #gw-payment-panel .summary { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:16px; } #gw-payment-panel .stat { padding:12px; border-radius:12px; background:var(--surface2,#f3efe6); } #gw-payment-panel .stat b { display:block; font-size:20px; }
+      #gw-payment-panel table { width:100%; border-collapse:collapse; font-size:13px; } #gw-payment-panel th,#gw-payment-panel td { padding:9px 7px; border-bottom:1px solid var(--border,#ddd6c8); text-align:left; } #gw-payment-panel th { font-size:11px; text-transform:uppercase; color:var(--dim,#6e675c); }
+      #gw-payment-panel .settled { color:#1e7a4f; font-weight:700; } #gw-payment-panel .pending { color:#a05c07; font-weight:700; }
+      #gw-dashboard-payments { display:none; position:fixed; right:24px; top:92px; z-index:70; padding:11px 14px; border:1px solid var(--border,#ddd6c8); border-radius:12px; background:var(--surface,#fff); color:var(--text,#16130e); box-shadow:0 5px 20px #0002; font-size:12px; font-weight:700; cursor:pointer; }
+      #gw-dashboard-payments b { margin-left:10px; } #gw-dashboard-payments .s { color:#1e7a4f; } #gw-dashboard-payments .p { color:#a05c07; }
+      @media(max-width:600px){#gw-payment-panel .summary{grid-template-columns:1fr 1fr}#gw-payment-panel table{font-size:12px}}
+    </style>
+    <script>
+      document.addEventListener('DOMContentLoaded', async function () {
+        const root = document.querySelector('[data-generated-space-root]');
+        const wrap = document.createElement('div'); wrap.id = 'gw-login';
+        wrap.innerHTML = '<form><img class="brand" src="./assets/giftwala-logo-light-NW3EF4YH.png" alt="GiftWALA"><h1>Welcome back</h1><p>Apne business software mein secure login karein.</p><div class="field email-field"><label for="gw-email">Gmail / Email</label><input id="gw-email" name="email" type="email" autocomplete="username" placeholder="you@gmail.com"></div><div class="field password"><label for="gw-password">Password</label><input id="gw-password" name="password" type="password" autocomplete="current-password" placeholder="Password" required autofocus><button class="eye" type="button" aria-label="Password show karein"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg></button></div><button type="submit">Login</button><div class="err"></div></form>';
+        document.body.appendChild(wrap);
+        const form = wrap.querySelector('form'), input = wrap.querySelector('[name=password]'), email = wrap.querySelector('[name=email]'), err = wrap.querySelector('.err'), eye = wrap.querySelector('.eye');
+        eye.addEventListener('click', () => { const shown = input.type === 'text'; input.type = shown ? 'password' : 'text'; eye.innerHTML = shown ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 12s3.5-6 9.5-6 9.5 6 9.5 6-3.5 6-9.5 6-9.5-6-9.5-6Z"></path><circle cx="12" cy="12" r="2.5"></circle></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m3 3 18 18M10.6 6.2A10.8 10.8 0 0 1 12 6c6 0 9.5 6 9.5 6a17.5 17.5 0 0 1-3.1 3.8M6.1 6.2C3.7 7.8 2.5 12 2.5 12s3.5 6 9.5 6c1.4 0 2.6-.3 3.7-.8"></path></svg>'; eye.setAttribute('aria-label', shown ? 'Password show karein' : 'Password hide karein'); input.focus(); });
+        const loadApp = () => {
+          const script = document.createElement('script'); script.src = './bundle.js'; document.body.appendChild(script);
+          setTimeout(() => {
+            const bar = document.createElement('div'); bar.id = 'gw-account-actions';
+            bar.innerHTML = '<button type="button" data-gw-change>🔑 Password Change</button><button type="button" data-gw-logout>Sign Out</button>';
+            document.body.appendChild(bar);
+            const paymentButton = document.createElement('button'); paymentButton.type = 'button'; paymentButton.textContent = '💰 Courier Payments'; paymentButton.dataset.gwPayments = '1'; bar.insertBefore(paymentButton, bar.firstChild);
+            const panel = document.createElement('div'); panel.id = 'gw-payment-panel'; panel.innerHTML = '<div class="box"><div class="head"><h2>Courier Payments — Settled / Pending</h2><button class="close" type="button">Close</button></div><div class="summary"><div class="stat">Settled <b data-settled>—</b></div><div class="stat">Pending <b data-pending>—</b></div><div class="stat">Checked <b data-checked>—</b></div></div><p data-payment-msg>Sync button dabayein — PostEx API se live status aa raha hai.</p><table><thead><tr><th>AWB</th><th>Customer</th><th>COD</th><th>Status</th><th>Settlement date</th></tr></thead><tbody data-payment-rows></tbody></table></div>'; document.body.appendChild(panel);
+            const dashboardWidget = document.createElement('div'); dashboardWidget.id='gw-dashboard-payments'; dashboardWidget.innerHTML='<span class="s">✓ Settled <b data-dash-settled>—</b></span><span class="p">• Pending <b data-dash-pending>—</b></span>'; document.body.appendChild(dashboardWidget);
+            dashboardWidget.title = 'Courier Payments detail kholen'; dashboardWidget.onclick = () => paymentButton.click();
+            let latestPaymentRows = [];
+            const decorateCourierRows = () => { const map = new Map(latestPaymentRows.map(x => [String(x.awb), x])); document.querySelectorAll('tr').forEach(tr => { const awb = tr.querySelector('td')?.textContent?.trim().split(/\s+/)[0]; const row = awb && map.get(awb); if (!row || tr.querySelector('[data-payment-badge]')) return; const cells = tr.querySelectorAll('td'); const cell = cells[cells.length - 2] || cells[cells.length - 1]; if (cell) { const b = document.createElement('span'); b.dataset.paymentBadge='1'; b.textContent = row.settlementStatus === 'settled' ? '  ✓ Settled' : '  • Pending'; b.style.cssText = `display:block;margin-top:4px;font-size:11px;font-weight:700;color:${row.settlementStatus === 'settled' ? '#4cc084' : '#e0a34c'}`; cell.appendChild(b); } }); };
+            const paymentObserver = new MutationObserver(() => { decorateCourierRows(); const dashboard = Array.from(document.querySelectorAll('main h1, main h2, main h3')).some(el => (el.textContent || '').includes('Dashboard — Aaj ka Hisab')); dashboardWidget.style.display=dashboard?'block':'none'; }); paymentObserver.observe(document.body, {childList:true,subtree:true});
+            panel.querySelector('.close').onclick = () => panel.classList.remove('open');
+            paymentButton.onclick = async () => { panel.classList.add('open'); const msg=panel.querySelector('[data-payment-msg]'); msg.textContent='PostEx se live payment status check ho raha hai…'; const sync=await fetch('/actions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'syncCourierPayments',args:{limit:300}})}).then(r=>r.json()).catch(()=>({})); const data=await fetch('/actions',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'listShipments',args:{limit:300}})}).then(r=>r.json()).catch(()=>({})); const rows=data.result?.shipments||[]; latestPaymentRows=rows; panel.querySelector('[data-settled]').textContent=sync.result?.settled??rows.filter(x=>x.settlementStatus==='settled').length; panel.querySelector('[data-pending]').textContent=sync.result?.pending??rows.filter(x=>x.settlementStatus==='pending').length; panel.querySelector('[data-checked]').textContent=sync.result?.checked??rows.length; dashboardWidget.querySelector('[data-dash-settled]').textContent=sync.result?.settled??rows.filter(x=>x.settlementStatus==='settled').length; dashboardWidget.querySelector('[data-dash-pending]').textContent=sync.result?.pending??rows.filter(x=>x.settlementStatus==='pending').length; msg.textContent=sync.result?.message||sync.error||'Payment status load nahi ho saka.'; panel.querySelector('[data-payment-rows]').innerHTML=rows.map(x=>`<tr><td>${x.awb||''}</td><td>${x.customerName||''}</td><td>Rs ${Number(x.codExpected||0).toLocaleString('en-PK')}</td><td class="${x.settlementStatus==='settled'?'settled':'pending'}">${x.settlementStatus==='settled'?'Settled':'Pending'}</td><td>${x.settlementDate||'—'}</td></tr>`).join(''); decorateCourierRows(); };
+            bar.querySelector('[data-gw-logout]').onclick = async () => { await fetch('/api/logout', {method:'POST'}); location.reload(); };
+            bar.querySelector('[data-gw-change]').onclick = async () => { const currentPassword = prompt('Current password:'); if (currentPassword === null) return; const newPassword = prompt('New password (minimum 8 characters):'); if (newPassword === null) return; const r = await fetch('/api/change-password', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({currentPassword,newPassword})}); const d = await r.json().catch(()=>({})); alert(d.message || d.error || 'Password change nahi hua.'); if (r.ok) { await fetch('/api/logout',{method:'POST'}); location.reload(); } };
+          }, 800);
+        };
+        try { const r = await fetch('/api/session'); const s = await r.json(); if (!s.emailRequired) wrap.querySelector('.email-field').style.display = 'none'; if (s.authenticated) { wrap.remove(); loadApp(); } }
+        catch (_) { err.textContent = 'Server se connection nahi ho saka.'; }
+        form.addEventListener('submit', async (e) => { e.preventDefault(); err.textContent = ''; const r = await fetch('/api/login', { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({email:email.value,password:input.value}) }); if (r.ok) { wrap.remove(); loadApp(); } else { const d = await r.json().catch(()=>({})); err.textContent = d.error || 'Login fail ho gaya.'; input.select(); } });
+      });
+    </script>
+  </head>
+  <body>
+    <div
+      data-generated-space-root=""
+      data-generated-space-slug="giftwala-local-business-software"
+    ></div>
+  </body>
+</html>

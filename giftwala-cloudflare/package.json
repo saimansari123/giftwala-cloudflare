@@ -1,0 +1,26 @@
+{
+  "dependencies": {
+    "drizzle-orm": "^0.45.2",
+    "zod": "^4.4.3"
+  },
+  "description": "GiftWALA Local Business Software \u2014 Cloudflare Workers + D1 (free tier). Same UI and actions as the online/desktop versions.",
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20251203.0",
+    "typescript": "^5.9.2",
+    "wrangler": "^4.54.0"
+  },
+  "name": "giftwala-software-cloudflare",
+  "private": true,
+  "scripts": {
+    "db:migrate:local": "wrangler d1 migrations apply giftwala-software-db --local",
+    "db:migrate:remote": "wrangler d1 migrations apply giftwala-software-db --remote",
+    "db:seed:local": "wrangler d1 execute giftwala-software-db --local --file=./seed.sql",
+    "db:seed:remote": "wrangler d1 execute giftwala-software-db --remote --file=./seed.sql",
+    "deploy": "wrangler deploy",
+    "dev": "wrangler dev --local --port 8787",
+    "seed:generate": "node scripts/generate-seed.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "type": "module",
+  "version": "1.0.2"
+}
