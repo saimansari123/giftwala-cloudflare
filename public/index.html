@@ -44,9 +44,10 @@
       #gw-login .eye svg { width:20px; height:20px; display:block; margin:auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
       #gw-login button { width:100%; margin-top:14px; padding:12px; border:0; border-radius:10px; background:#17221c; color:white; font-weight:700; font-size:15px; }
       #gw-login .err { min-height:20px; margin-top:10px; color:#b42318; font-size:13px; }
-      #gw-account-actions { position:fixed; right:16px; bottom:16px; z-index:80; display:flex; gap:8px; padding:6px; border:1px solid var(--border,#ddd6c8); border-radius:12px; background:var(--surface,#fff); box-shadow:0 6px 24px #0002; }
+      #gw-account-actions { position:static; display:flex; flex-direction:column; gap:6px; margin:12px 0 0; padding:8px; border:1px solid var(--border,#ddd6c8); border-radius:12px; background:var(--surface,#fff); box-shadow:0 6px 24px #0002; }
       #gw-account-actions button { border:0; border-radius:8px; padding:8px 10px; cursor:pointer; font-size:12px; font-weight:700; color:var(--text,#16130e); background:var(--surface2,#f3efe6); }
       #gw-account-actions button:last-child { color:#fff; background:#8f3124; }
+      @media (max-width:1023px) { #gw-account-actions { position:fixed; right:12px; bottom:60px; z-index:80; flex-direction:row; margin:0; } }
       #gw-payment-panel { position:fixed; inset:0; z-index:100; display:none; align-items:center; justify-content:center; padding:20px; background:#0008; }
       #gw-payment-panel.open { display:flex; }
       #gw-payment-panel .box { width:min(900px,100%); max-height:85vh; overflow:auto; padding:22px; border:1px solid var(--border,#ddd6c8); border-radius:18px; background:var(--surface,#fff); color:var(--text,#16130e); box-shadow:0 24px 70px #0005; }
@@ -72,7 +73,7 @@
           setTimeout(() => {
             const bar = document.createElement('div'); bar.id = 'gw-account-actions';
             bar.innerHTML = '<button type="button" data-gw-change>🔑 Password Change</button><button type="button" data-gw-logout>Sign Out</button>';
-            document.body.appendChild(bar);
+            const sideNav = document.querySelector('aside'); (sideNav || document.body).appendChild(bar);
             const paymentButton = document.createElement('button'); paymentButton.type = 'button'; paymentButton.textContent = '💰 Courier Payments'; paymentButton.dataset.gwPayments = '1'; bar.insertBefore(paymentButton, bar.firstChild);
             const panel = document.createElement('div'); panel.id = 'gw-payment-panel'; panel.innerHTML = '<div class="box"><div class="head"><h2>Courier Payments — Settled / Pending</h2><button class="close" type="button">Close</button></div><div class="summary"><div class="stat">Settled <b data-settled>—</b></div><div class="stat">Pending <b data-pending>—</b></div><div class="stat">Checked <b data-checked>—</b></div></div><p data-payment-msg>Sync button dabayein — PostEx API se live status aa raha hai.</p><table><thead><tr><th>AWB</th><th>Customer</th><th>COD</th><th>Status</th><th>Settlement date</th></tr></thead><tbody data-payment-rows></tbody></table></div>'; document.body.appendChild(panel);
             const dashboardWidget = document.createElement('div'); dashboardWidget.id='gw-dashboard-payments'; dashboardWidget.innerHTML='<span class="s">✓ Settled <b data-dash-settled>—</b></span><span class="p">• Pending <b data-dash-pending>—</b></span>'; document.body.appendChild(dashboardWidget);
