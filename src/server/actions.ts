@@ -435,6 +435,7 @@ export const Actions = {
       supplierPayables: z.number(),
       stockValue: z.number(),
       pendingReturns: z.number(),
+      courierSettledCount: z.number(), courierPendingCount: z.number(), courierSettledAmount: z.number(), courierPendingAmount: z.number(),
       lowStock: z.array(z.object({ sku: z.string(), name: z.string(), available: z.number(), reorderLevel: z.number() })),
       recentSales: z.array(z.object({ invoiceNo: z.string(), customerName: z.string(), total: z.number(), paymentStatus: z.string(), createdAt: z.string() })),
       recentAudit: z.array(z.object({ module: z.string(), action: z.string(), recordRef: z.string(), detail: z.string(), createdAt: z.string() })),
@@ -475,6 +476,10 @@ export const Actions = {
           .reduce((a, p) => a + Math.max(0, p.total - p.paidAmount), 0),
         stockValue: variants.reduce((a, v) => a + v.onHand * v.cost, 0),
         pendingReturns: returns.filter((r) => r.status === "pending_inspection").length,
+        courierSettledCount: shipments.filter((s) => s.settlementStatus === "settled").length,
+        courierPendingCount: shipments.filter((s) => s.settlementStatus === "pending").length,
+        courierSettledAmount: shipments.filter((s) => s.settlementStatus === "settled").reduce((a, s) => a + s.codExpected, 0),
+        courierPendingAmount: shipments.filter((s) => s.settlementStatus === "pending").reduce((a, s) => a + s.codExpected, 0),
         lowStock: low.slice(0, 8),
         recentSales: [...confirmed]
           .sort((a, b) => b.id - a.id)
@@ -1894,6 +1899,8 @@ export const Actions = {
     }),
     async handler(ctx, args) {
       const db = ctx.db<typeof schema>();
+      const postex = (await db.select().from(schema.courierProfiles)).find((p) => p.active === 1 && isPostEx(p.name) && p.apiKey);
+      if (postex) await syncPostExPaymentRows(db, postex, args.limit);
       const rows = await db.select().from(schema.shipments).orderBy(desc(schema.shipments.id)).limit(args.limit);
       const all = await db.select().from(schema.shipments);
       return {
